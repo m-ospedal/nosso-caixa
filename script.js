@@ -34,23 +34,23 @@ function initialIncomes(monthKey) {
 
 function initialFixedBills() {
   return [
-    { id: 'f-1', name: 'Aluguel', amount: 1217.00, kind: 'Fixo', status: 'Pago' },
-    { id: 'f-2', name: 'Luz', amount: 130.00, kind: 'Fixo', status: 'Pago' },
-    { id: 'f-3', name: 'Água', amount: 157.34, kind: 'Fixo', status: 'Pago' },
-    { id: 'f-4', name: 'Internet', amount: 90.00, kind: 'Fixo', status: 'Pago' },
-    { id: 'f-5', name: 'Compras', amount: 400.00, kind: 'Fixo', status: 'Pago' },
-    { id: 'f-6', name: 'Ração animais', amount: 100.00, kind: 'Fixo', status: 'Pago' },
-    { id: 'f-7', name: 'Plano de Saúde', amount: 280.00, kind: 'Fixo', status: 'Pago' },
-    { id: 'f-8', name: 'iCloud', amount: 20.00, kind: 'Fixo', status: 'Pago' },
-    { id: 'f-9', name: 'Cartão (Fatura atual)', amount: 547.57, kind: 'Fixo', status: 'Pago', isCardBill: true },
-    { id: 'f-10', name: 'Santander', amount: 120.00, kind: 'Fixo', status: 'Pago' },
-    { id: 'p-1', name: 'Guarda roupa e sapateira', amount: 382.83, kind: 'Parcelado', status: 'Pago', curr: 4, total: 12 },
-    { id: 'p-2', name: 'Pintor', amount: 111.35, kind: 'Parcelado', status: 'Pago', curr: 3, total: 6 },
-    { id: 'p-3', name: 'Pintor 2', amount: 111.35, kind: 'Parcelado', status: 'Pago', curr: 2, total: 6 },
-    { id: 'p-4', name: 'Empréstimo', amount: 321.50, kind: 'Parcelado', status: 'Pago', curr: 3, total: 14 },
-    { id: 'p-5', name: 'Vestido', amount: 45.00, kind: 'Parcelado', status: 'Pago', curr: 3, total: 4 },
-    { id: 'p-6', name: 'Roupa Yagho', amount: 34.00, kind: 'Parcelado', status: 'Pago', curr: 3, total: 10 },
-    { id: 'p-7', name: 'Relicário', amount: 35.45, kind: 'Parcelado', status: 'Pago', curr: 3, total: 4 },
+    { id: 'f-1', name: 'Aluguel', amount: 1217.00, kind: 'Fixo', paymentMethod: 'Pix/Débito', status: 'Pago' },
+    { id: 'f-2', name: 'Luz', amount: 130.00, kind: 'Fixo', paymentMethod: 'Pix/Débito', status: 'Pago' },
+    { id: 'f-3', name: 'Água', amount: 157.34, kind: 'Fixo', paymentMethod: 'Pix/Débito', status: 'Pago' },
+    { id: 'f-4', name: 'Internet', amount: 90.00, kind: 'Fixo', paymentMethod: 'Pix/Débito', status: 'Pago' },
+    { id: 'f-5', name: 'Compras', amount: 400.00, kind: 'Fixo', paymentMethod: 'Pix/Débito', status: 'Pago' },
+    { id: 'f-6', name: 'Ração animais', amount: 100.00, kind: 'Fixo', paymentMethod: 'Pix/Débito', status: 'Pago' },
+    { id: 'f-7', name: 'Plano de Saúde', amount: 280.00, kind: 'Fixo', paymentMethod: 'Pix/Débito', status: 'Pago' },
+    { id: 'f-8', name: 'iCloud', amount: 20.00, kind: 'Fixo', paymentMethod: 'Cartão de Crédito', status: 'Pago' },
+    { id: 'f-9', name: 'Cartão (Fatura atual)', amount: 547.57, kind: 'Fixo', paymentMethod: 'Pix/Débito', status: 'Pago', isCardBill: true },
+    { id: 'f-10', name: 'Santander', amount: 120.00, kind: 'Fixo', paymentMethod: 'Pix/Débito', status: 'Pago' },
+    { id: 'p-1', name: 'Guarda roupa e sapateira', amount: 382.83, kind: 'Parcelado', paymentMethod: 'Pix/Débito', status: 'Pago', curr: 4, total: 12 },
+    { id: 'p-2', name: 'Pintor', amount: 111.35, kind: 'Parcelado', paymentMethod: 'Pix/Débito', status: 'Pago', curr: 3, total: 6 },
+    { id: 'p-3', name: 'Pintor 2', amount: 111.35, kind: 'Parcelado', paymentMethod: 'Pix/Débito', status: 'Pago', curr: 2, total: 6 },
+    { id: 'p-4', name: 'Empréstimo', amount: 321.50, kind: 'Parcelado', paymentMethod: 'Pix/Débito', status: 'Pago', curr: 3, total: 14 },
+    { id: 'p-5', name: 'Vestido', amount: 45.00, kind: 'Parcelado', paymentMethod: 'Pix/Débito', status: 'Pago', curr: 3, total: 4 },
+    { id: 'p-6', name: 'Roupa Yagho', amount: 34.00, kind: 'Parcelado', paymentMethod: 'Pix/Débito', status: 'Pago', curr: 3, total: 10 },
+    { id: 'p-7', name: 'Relicário', amount: 35.45, kind: 'Parcelado', paymentMethod: 'Pix/Débito', status: 'Pago', curr: 3, total: 4 },
   ];
 }
 
@@ -70,10 +70,10 @@ function initialDailyExpenses(monthKey) {
     {
       id: 'adj-card-nov',
       description: 'Compras no cartão (Fatura Dezembro)',
-      totalAmount: 499.89,
+      totalAmount: 479.89,
       installments: 1,
       curr: 1,
-      monthlyAmount: 499.89,
+      monthlyAmount: 479.89,
       date: `${monthKey}-16`,
       paymentMethod: 'Cartão de Crédito',
       status: 'Pendente',
@@ -103,7 +103,25 @@ if (typeof state.vaultSaved !== 'number') {
   state.vaultSaved = 0;
 }
 
+// Garante que todos os gastos fixos antigos tenham paymentMethod (e migra o iCloud automaticamente para Cartão de Crédito)
+let migratedFixed = false;
+state.fixedBills = state.fixedBills.map((b) => {
+  if (!b.paymentMethod) {
+    migratedFixed = true;
+    const isIcloud = (b.name || '').trim().toLowerCase() === 'icloud';
+    return { ...b, paymentMethod: isIcloud ? 'Cartão de Crédito' : 'Pix/Débito' };
+  }
+  return b;
+});
+if (migratedFixed) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
 let undoStack = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+
+function isFixedOnCard(bill) {
+  return bill.paymentMethod === 'Cartão de Crédito' && !bill.isCardBill && !(bill.name || '').toLowerCase().includes('fatura atual');
+}
 
 // Foto do Casal + Menu Flutuante ao Clicar + Editor de Centralização e Zoom
 function applyCouplePhoto(dataUrl) {
@@ -383,7 +401,7 @@ function showToast(msg) {
 }
 
 // =========================================================================
-// CÁLCULO FINANCEIRO COM REGRA REAL DO CARTÃO (FATURA NO MÊS SEGUINTE)
+// CÁLCULO FINANCEIRO COM ASSINATURAS FIXAS NO CARTÃO E FATURA NO PRÓX. MÊS
 // =========================================================================
 function computeBudget() {
   const commissionActive = state.incomes.some((i) => {
@@ -405,7 +423,14 @@ function computeBudget() {
     .reduce((s, i) => s + (i.suppressed ? 0 : Number(i.amount)), 0);
 
   const totalIncome = totalMaria + totalYagho;
-  const totalFixed = state.fixedBills.reduce((s, b) => s + Number(b.amount), 0);
+
+  // Separa fixos pagos na conta (Pix/Débito/Boleto) de assinaturas fixas no Cartão de Crédito
+  let totalFixedPix = 0;
+  let totalFixedCard = 0;
+  state.fixedBills.forEach((b) => {
+    if (isFixedOnCard(b)) totalFixedCard += Number(b.amount);
+    else totalFixedPix += Number(b.amount);
+  });
 
   let totalDailyPix = 0;
   let totalDailyCard = 0;
@@ -414,21 +439,27 @@ function computeBudget() {
     else totalDailyPix += Number(d.monthlyAmount);
   });
 
-  const totalSpent = totalFixed + totalDailyPix;
-  const freeBalance = totalIncome - totalFixed - totalDailyPix;
-  const cardLimitAvailable = Number(state.cardLimitTotal) - totalDailyCard;
-  const pendingBills = state.fixedBills.filter((b) => b.status === 'Pendente');
+  const totalCardUsed = totalFixedCard + totalDailyCard;
+  const totalFixed = totalFixedPix + totalFixedCard;
+
+  // Assinaturas e compras no cartão entram na fatura do próximo mês (não descontam 2x do caixa atual)
+  const totalSpent = totalFixedPix + totalDailyPix;
+  const freeBalance = totalIncome - totalFixedPix - totalDailyPix;
+  const cardLimitAvailable = Number(state.cardLimitTotal) - totalCardUsed;
+
+  const pendingBills = state.fixedBills.filter((b) => b.status === 'Pendente' && !isFixedOnCard(b));
   const pendingTotal = pendingBills.reduce((s, b) => s + Number(b.amount), 0);
 
   return {
     commissionActive, effectiveIncomes, totalMaria, totalYagho, totalIncome,
-    totalFixed, totalDailyPix, totalDailyCard, totalSpent, freeBalance,
-    cardLimitAvailable, pendingBills, pendingTotal,
+    totalFixed, totalFixedPix, totalFixedCard, totalDailyPix, totalDailyCard,
+    totalCardUsed, totalSpent, freeBalance, cardLimitAvailable, pendingBills, pendingTotal,
   };
 }
 
 function buildForecast(monthsAhead = 6) {
-  const currentTotalFixed = state.fixedBills.reduce((s, b) => s + Number(b.amount), 0);
+  const currentBudget = computeBudget();
+  const currentBaseline = currentBudget.totalFixedPix;
   const results = [];
 
   for (let offset = 1; offset <= monthsAhead; offset++) {
@@ -437,13 +468,15 @@ function buildForecast(monthsAhead = 6) {
     const endedThisMonth = [];
 
     state.fixedBills.forEach((b) => {
-      if (b.isCardBill || b.name.toLowerCase().includes('fatura atual')) {
+      if (b.isCardBill || (b.name || '').toLowerCase().includes('fatura atual')) {
         return;
       }
+      // Fixos tanto de conta quanto de cartão farão parte do desembolso futuro (os de cartão via fatura)
       if (b.kind === 'Fixo') {
         fixedSum += Number(b.amount);
       } else if (b.kind === 'Parcelado') {
-        const futureCurr = b.curr + offset;
+        const step = isFixedOnCard(b) ? (offset - 1) : offset;
+        const futureCurr = b.curr + step;
         if (futureCurr <= b.total) {
           fixedSum += Number(b.amount);
         } else if (futureCurr === b.total + 1) {
@@ -468,7 +501,7 @@ function buildForecast(monthsAhead = 6) {
     results.push({
       label: monthLabel(key),
       fixedSum,
-      savingsComparedToNow: Math.max(0, currentTotalFixed - fixedSum),
+      savingsComparedToNow: Math.max(0, currentBaseline - fixedSum),
       endedThisMonth,
     });
   }
@@ -525,7 +558,7 @@ function renderAll() {
   document.getElementById('ov-income-note').textContent = b.commissionActive ? 'Comissão F&F ativa (Ajuda zerada)' : 'Salários base + Ajuda F&F + Pensão';
   document.getElementById('ov-spent').textContent = brl(b.totalSpent);
   document.getElementById('ov-card').textContent = brl(b.cardLimitAvailable);
-  document.getElementById('ov-card-note').textContent = `De ${brl(state.cardLimitTotal)} (fatura no próx. mês)`;
+  document.getElementById('ov-card-note').textContent = `De ${brl(state.cardLimitTotal)} · Próx. fatura: ${brl(b.totalCardUsed)}`;
 
   const alertEl = document.getElementById('pending-alert');
   if (b.pendingBills.length > 0) {
@@ -544,7 +577,7 @@ function renderAll() {
     <div class="forecast-box">
       <span class="forecast-month">${f.label}</span>
       <strong class="forecast-val num">${brl(f.fixedSum)}</strong>
-      ${f.savingsComparedToNow > 0 ? `<span class="forecast-diff num">− ${brl(f.savingsComparedToNow)} vs mês atual</span>` : '<span class="card-meta">Mesmo patamar atual</span>'}
+      ${f.savingsComparedToNow > 0 ? `<span class="forecast-diff num">− ${brl(f.savingsComparedToNow)} vs mês atual</span>` : '<span class="card-meta">Fixos + Fatura projetada</span>'}
       ${f.endedThisMonth.length ? `<div class="forecast-ended">Acaba: <strong>${f.endedThisMonth.join(', ')}</strong></div>` : ''}
     </div>
   `).join('');
@@ -575,30 +608,39 @@ function renderAll() {
   document.getElementById('income-list-maria').innerHTML = renderIncomeRows('Maria Eduarda');
   document.getElementById('income-list-yagho').innerHTML = renderIncomeRows('Yagho');
 
-  // Despesas & Fixos (com Editar e Excluir em cada item)
+  // Despesas & Fixos
   document.getElementById('exp-free').textContent = brl(b.freeBalance);
   document.getElementById('exp-total').textContent = brl(b.totalSpent);
   document.getElementById('exp-card').textContent = brl(b.cardLimitAvailable);
-  document.getElementById('exp-card-note').textContent = `Limite: ${brl(state.cardLimitTotal)} · Próx. fatura: ${brl(b.totalDailyCard)}`;
-  document.getElementById('fixed-total-label').textContent = `${state.fixedBills.length} itens · Total ${brl(b.totalFixed)}`;
+  document.getElementById('exp-card-note').textContent = `Limite: ${brl(state.cardLimitTotal)} · Usado (fixos + compras): ${brl(b.totalCardUsed)}`;
+  document.getElementById('fixed-total-label').textContent = b.totalFixedCard > 0
+    ? `${state.fixedBills.length} itens · Conta: ${brl(b.totalFixedPix)} · Fixos no Cartão: ${brl(b.totalFixedCard)}`
+    : `${state.fixedBills.length} itens · Total ${brl(b.totalFixedPix)}`;
 
   document.getElementById('fixed-list').innerHTML = state.fixedBills.length === 0
     ? '<p class="card-meta">Nenhum gasto fixo cadastrado.</p>'
-    : state.fixedBills.map((item) => `
-      <div class="list-row">
-        <div>
-          <div class="row-title">${item.name}</div>
-          <div class="row-sub num">${item.kind}${item.kind === 'Parcelado' ? ` · Parcela ${pad2(item.curr)}/${pad2(item.total)}` : ''}</div>
+    : state.fixedBills.map((item) => {
+      const onCard = isFixedOnCard(item);
+      const methodBadge = onCard ? ' · <strong class="text-blue">Cartão de Crédito</strong>' : '';
+      return `
+        <div class="list-row">
+          <div>
+            <div class="row-title">${item.name}</div>
+            <div class="row-sub num">${item.kind}${item.kind === 'Parcelado' ? ` · Parcela ${pad2(item.curr)}/${pad2(item.total)}` : ''}${methodBadge}</div>
+          </div>
+          <div class="btn-row">
+            <strong class="num">${brl(item.amount)}</strong>
+            ${onCard
+              ? `<span class="status-btn pago" style="cursor:default;" title="Desconta do limite e entra automático na fatura">No Cartão</span>`
+              : `<button type="button" class="status-btn ${item.status === 'Pago' ? 'pago' : 'pendente'}" onclick="toggleFixedStatus('${item.id}')">${item.status}</button>`
+            }
+            ${item.kind === 'Parcelado' ? `<button type="button" class="btn-outline" onclick="advanceInstallment('${item.id}')" title="Avançar 1 parcela">+1 Parc.</button>` : ''}
+            <button type="button" class="btn-outline" onclick="openEditFixedModal('${item.id}')" title="Editar conta">✎</button>
+            <button type="button" class="btn-delete" onclick="deleteFixedBill('${item.id}')" title="Excluir conta">✕</button>
+          </div>
         </div>
-        <div class="btn-row">
-          <strong class="num">${brl(item.amount)}</strong>
-          <button type="button" class="status-btn ${item.status === 'Pago' ? 'pago' : 'pendente'}" onclick="toggleFixedStatus('${item.id}')">${item.status}</button>
-          ${item.kind === 'Parcelado' ? `<button type="button" class="btn-outline" onclick="advanceInstallment('${item.id}')" title="Avançar 1 parcela">+1 Parc.</button>` : ''}
-          <button type="button" class="btn-outline" onclick="openEditFixedModal('${item.id}')" title="Editar conta">✎</button>
-          <button type="button" class="btn-delete" onclick="deleteFixedBill('${item.id}')" title="Excluir conta">✕</button>
-        </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
 
   document.getElementById('daily-list').innerHTML = state.dailyExpenses.length === 0
     ? '<p class="card-meta">Nenhum gasto avulso lançado.</p>'
@@ -761,7 +803,7 @@ window.deleteIncome = (id) => {
 };
 
 // =========================================================================
-// GASTOS FIXOS E PARCELADOS (STATUS, +1 PARC, EDITAR, EXCLUIR E NOVO FIXO)
+// GASTOS FIXOS E PARCELADOS (COM FORMA DE PAGAMENTO PIX/DÉBITO OU CARTÃO)
 // =========================================================================
 window.toggleFixedStatus = (id) => {
   pushUndo();
@@ -795,6 +837,7 @@ window.deleteFixedBill = (id) => {
 
 const fixedModal = document.getElementById('fixed-modal');
 const fixedEditKind = document.getElementById('fixed-edit-kind');
+const fixedEditMethod = document.getElementById('fixed-edit-method');
 const fixedParcWrap = document.getElementById('fixed-edit-parc-wrap');
 
 function toggleFixedModalParcFields() {
@@ -810,11 +853,12 @@ document.getElementById('btn-close-fixed-modal').addEventListener('click', close
 document.getElementById('btn-cancel-fixed-modal').addEventListener('click', closeFixedModal);
 
 document.getElementById('btn-add-fixed').addEventListener('click', () => {
-  document.getElementById('fixed-modal-title').textContent = 'Novo Gasto Fixo ou Parcela';
+  document.getElementById('fixed-modal-title').textContent = 'Novo Gasto Fixo ou Assinatura';
   document.getElementById('fixed-edit-id').value = '';
   document.getElementById('fixed-edit-name').value = '';
   document.getElementById('fixed-edit-amount').value = '';
   fixedEditKind.value = 'Fixo';
+  fixedEditMethod.value = 'Pix/Débito';
   document.getElementById('fixed-edit-curr').value = '1';
   document.getElementById('fixed-edit-total').value = '12';
   document.getElementById('fixed-edit-status').value = 'Pendente';
@@ -830,6 +874,7 @@ window.openEditFixedModal = (id) => {
   document.getElementById('fixed-edit-name').value = item.name;
   document.getElementById('fixed-edit-amount').value = item.amount;
   fixedEditKind.value = item.kind || 'Fixo';
+  fixedEditMethod.value = item.paymentMethod || 'Pix/Débito';
   document.getElementById('fixed-edit-curr').value = item.curr || 1;
   document.getElementById('fixed-edit-total').value = item.total || 12;
   document.getElementById('fixed-edit-status').value = item.status || 'Pendente';
@@ -844,6 +889,7 @@ document.getElementById('fixed-edit-form').addEventListener('submit', (e) => {
   const name = document.getElementById('fixed-edit-name').value.trim();
   const amount = Number(document.getElementById('fixed-edit-amount').value);
   const kind = fixedEditKind.value;
+  const paymentMethod = fixedEditMethod.value;
   const curr = Math.max(1, Number(document.getElementById('fixed-edit-curr').value || 1));
   const total = Math.max(curr, Number(document.getElementById('fixed-edit-total').value || 1));
   const status = document.getElementById('fixed-edit-status').value;
@@ -851,7 +897,7 @@ document.getElementById('fixed-edit-form').addEventListener('submit', (e) => {
   if (editId) {
     state.fixedBills = state.fixedBills.map((b) => {
       if (b.id !== editId) return b;
-      const updated = { ...b, name, amount, kind, status };
+      const updated = { ...b, name, amount, kind, paymentMethod, status };
       if (kind === 'Parcelado') {
         updated.curr = curr;
         updated.total = total;
@@ -868,6 +914,7 @@ document.getElementById('fixed-edit-form').addEventListener('submit', (e) => {
       name,
       amount,
       kind,
+      paymentMethod,
       status,
     };
     if (kind === 'Parcelado') {
@@ -883,7 +930,9 @@ document.getElementById('fixed-edit-form').addEventListener('submit', (e) => {
   closeFixedModal();
 });
 
-// Cartão e Gastos do Dia a Dia
+// =========================================================================
+// NOVOS GASTOS (ACEITA AVULSO, PARCELADO 1X-12X OU ASSINATURA FIXA)
+// =========================================================================
 document.getElementById('btn-edit-limit').addEventListener('click', () => {
   const novo = prompt('Novo limite total do cartão (R$):', String(state.cardLimitTotal));
   if (novo !== null && !Number.isNaN(Number(novo)) && Number(novo) >= 0) {
@@ -896,10 +945,25 @@ document.getElementById('btn-edit-limit').addEventListener('click', () => {
 
 function updateDailyPreview() {
   const total = Number(document.getElementById('daily-total').value || 0);
-  const parc = Number(document.getElementById('daily-installments').value || 1);
+  const instRaw = document.getElementById('daily-installments').value;
   const method = document.getElementById('daily-method').value;
   const prevEl = document.getElementById('daily-preview');
-  if (total > 0 && (parc > 1 || method === 'Cartão de Crédito')) {
+
+  if (total <= 0) {
+    prevEl.classList.add('hidden');
+    return;
+  }
+
+  if (instRaw === 'fixo') {
+    prevEl.classList.remove('hidden');
+    prevEl.textContent = method === 'Cartão de Crédito'
+      ? `Assinatura fixa no Cartão: ${brl(total)}/mês (consome limite e entra na fatura)`
+      : `Gasto Fixo mensal: ${brl(total)}/mês na lista de fixos`;
+    return;
+  }
+
+  const parc = Number(instRaw || 1);
+  if (parc > 1 || method === 'Cartão de Crédito') {
     prevEl.classList.remove('hidden');
     const note = method === 'Cartão de Crédito' ? ' (entra na fatura do mês que vem)' : '';
     prevEl.textContent = `Parcelamento: ${parc}x de ${brl(total / parc)}/mês${note}`;
@@ -915,19 +979,46 @@ document.getElementById('daily-method').addEventListener('change', updateDailyPr
 document.getElementById('daily-form').addEventListener('submit', (e) => {
   e.preventDefault();
   pushUndo();
+  const description = document.getElementById('daily-desc').value.trim();
   const totalAmount = Number(document.getElementById('daily-total').value);
-  const installments = Number(document.getElementById('daily-installments').value);
+  const instRaw = document.getElementById('daily-installments').value;
   const paymentMethod = document.getElementById('daily-method').value;
+  const status = document.getElementById('daily-status').value;
+
+  // Se escolheu "Fixo (Todo mês / Assinatura)", cria direto na lista de Gastos Fixos!
+  if (instRaw === 'fixo') {
+    state.fixedBills.push({
+      id: crypto.randomUUID(),
+      name: description,
+      amount: Math.round(totalAmount * 100) / 100,
+      kind: 'Fixo',
+      paymentMethod,
+      status,
+    });
+    saveState();
+    renderAll();
+    showToast(
+      paymentMethod === 'Cartão de Crédito'
+        ? `"${description}" salvo como Fixo no Cartão!`
+        : `"${description}" adicionado aos Gastos Fixos!`
+    );
+    e.target.reset();
+    document.getElementById('daily-date').value = today.toISOString().slice(0, 10);
+    updateDailyPreview();
+    return;
+  }
+
+  const installments = Number(instRaw);
   state.dailyExpenses.unshift({
     id: crypto.randomUUID(),
-    description: document.getElementById('daily-desc').value.trim(),
+    description,
     totalAmount,
     installments,
     curr: 1,
     monthlyAmount: Math.round((totalAmount / installments) * 100) / 100,
     date: document.getElementById('daily-date').value,
     paymentMethod,
-    status: paymentMethod === 'Cartão de Crédito' ? 'Pendente' : document.getElementById('daily-status').value,
+    status: paymentMethod === 'Cartão de Crédito' ? 'Pendente' : status,
   });
   saveState();
   renderAll();
@@ -1074,7 +1165,9 @@ window.deleteGoal = (id) => {
   renderAll();
 };
 
-// Virar o Mês & Restaurar Início
+// =========================================================================
+// VIRAR O MÊS (SOMA ASSINATURAS NO CARTÃO + COMPRAS NA FATURA DO PRÓX. MÊS)
+// =========================================================================
 document.getElementById('btn-rollover').addEventListener('click', () => {
   pushUndo();
   const b = computeBudget();
@@ -1083,9 +1176,14 @@ document.getElementById('btn-rollover').addEventListener('click', () => {
   let nextMonthCardBill = 0;
 
   state.fixedBills.forEach((item) => {
-    if (item.isCardBill || item.name.toLowerCase().includes('fatura atual')) {
+    if (item.isCardBill || (item.name || '').toLowerCase().includes('fatura atual')) {
       return;
     }
+    // Se o item fixo/parcelado é pago no Cartão de Crédito, ele entra na fatura do próximo mês
+    if (isFixedOnCard(item)) {
+      nextMonthCardBill += Number(item.amount);
+    }
+
     if (item.kind === 'Parcelado') {
       if (item.curr >= item.total) {
         completed.push(`${item.name} (${pad2(item.curr)}/${pad2(item.total)})`);
@@ -1119,6 +1217,7 @@ document.getElementById('btn-rollover').addEventListener('click', () => {
       name: 'Cartão (Fatura atual)',
       amount: Math.round(nextMonthCardBill * 100) / 100,
       kind: 'Fixo',
+      paymentMethod: 'Pix/Débito',
       status: 'Pendente',
       isCardBill: true,
     });
@@ -1142,7 +1241,7 @@ document.getElementById('btn-rollover').addEventListener('click', () => {
 
   saveState();
   renderAll();
-  showToast('Mês virado! Fatura do cartão transferida para o novo mês.');
+  showToast('Mês virado! Assinaturas e compras do cartão somadas na nova fatura.');
 });
 
 document.getElementById('btn-reset-defaults').addEventListener('click', () => {
@@ -1164,11 +1263,12 @@ document.getElementById('btn-generate-statement').addEventListener('click', () =
   const b = computeBudget();
   document.getElementById('statement-title').textContent = `Extrato — ${monthLabel(state.currentMonthKey)}`;
   document.getElementById('statement-body').innerHTML = `
-    <p class="num"><strong>Entradas:</strong> ${brl(b.totalIncome)} | <strong>Gastos:</strong> ${brl(b.totalSpent)} | <strong>Livre:</strong> ${brl(b.freeBalance)} | <strong>Cofre:</strong> ${brl(state.vaultSaved)}</p>
+    <p class="num"><strong>Entradas:</strong> ${brl(b.totalIncome)} | <strong>Gastos Conta:</strong> ${brl(b.totalSpent)} | <strong>Livre:</strong> ${brl(b.freeBalance)} | <strong>Cofre:</strong> ${brl(state.vaultSaved)}</p>
+    <p class="num mt-8"><strong>Cartão Usado (Fixos + Avulsos):</strong> ${brl(b.totalCardUsed)} | <strong>Limite Restante:</strong> ${brl(b.cardLimitAvailable)}</p>
     <div class="divider"></div>
     <h3>Fixos &amp; Parcelas (${state.fixedBills.length})</h3>
     <div class="list-stack mt-8">
-      ${state.fixedBills.map((f) => `<div class="list-row"><span>${f.name} (${f.status})</span><strong class="num">${brl(f.amount)}</strong></div>`).join('')}
+      ${state.fixedBills.map((f) => `<div class="list-row"><span>${f.name} (${isFixedOnCard(f) ? 'Cartão de Crédito' : f.status})</span><strong class="num">${brl(f.amount)}</strong></div>`).join('')}
     </div>
   `;
   document.getElementById('statement-modal').classList.remove('hidden');
@@ -1220,7 +1320,7 @@ function generateLocalAdvisorReply(rawQuestion) {
       `Simulação para ${brl(price)} (${installments > 1 ? `${installments}x de ${brl(monthlyPart)}/mês` : 'à vista'}):`,
       '',
       fitsCard
-        ? `• No Cartão de Crédito: Cabe! Vocês têm ${brl(b.cardLimitAvailable)} livres no cartão (vence só na fatura do mês que vem).`
+        ? `• No Cartão de Crédito: Cabe! Vocês têm ${brl(b.cardLimitAvailable)} livres no cartão já descontando as assinaturas fixas.`
         : `• No Cartão de Crédito: Estoura o limite atual de ${brl(b.cardLimitAvailable)} livres (faltam ${brl(monthlyPart - b.cardLimitAvailable)}).`,
       fitsFree
         ? `• No Pix / Débito (Saldo Livre): Cabe! De ${brl(b.freeBalance)} livres, ainda restariam ${brl(b.freeBalance - monthlyPart)} no mês.`
@@ -1239,8 +1339,8 @@ function generateLocalAdvisorReply(rawQuestion) {
   if (q.includes('comprar') || q.includes('aspirador') || q.includes('vale a pena') || q.includes('posso gastar') || q.includes('quanto posso')) {
     const lines = [
       `Para compras hoje em ${monthLabel(state.currentMonthKey)}, vocês têm:`,
-      `• Limite no Cartão: ${brl(b.cardLimitAvailable)} disponíveis (vence no mês seguinte).`,
-      `• Saldo Livre (Pix/Débito): ${brl(b.freeBalance)} após pagar todos os fixos.`,
+      `• Limite no Cartão: ${brl(b.cardLimitAvailable)} disponíveis (já descontando ${brl(b.totalFixedCard)} de assinaturas fixas no cartão).`,
+      `• Saldo Livre (Pix/Débito): ${brl(b.freeBalance)} após pagar todos os fixos da conta.`,
       `• No Cofre do Casal: ${brl(state.vaultSaved)} guardados.`,
       '',
       'Me mande o valor e as parcelas (ex: "aspirador 200 em 2x") que eu simulo o impacto exato para vocês!',
@@ -1278,7 +1378,7 @@ function generateLocalAdvisorReply(rawQuestion) {
 
   return [
     `Resumo rápido do Pudicasal (${monthLabel(state.currentMonthKey)}):`,
-    `• Entradas: ${brl(b.totalIncome)} | Gastos do mês: ${brl(b.totalSpent)}`,
+    `• Entradas: ${brl(b.totalIncome)} | Gastos conta: ${brl(b.totalSpent)}`,
     `• Livre para gastar: ${brl(b.freeBalance)} | Cofre: ${brl(state.vaultSaved)} | Cartão livre: ${brl(b.cardLimitAvailable)}`,
     '',
     'Pergunte coisas como:',
