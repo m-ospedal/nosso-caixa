@@ -299,6 +299,7 @@
                   <h2>Gastos Fixos e Parcelados</h2>
                   <p id="fixed-total-label" class="card-meta num">Total: R$ 4.103,39</p>
                 </div>
+                <button type="button" id="btn-add-fixed" class="btn-outline">+ Novo Fixo</button>
               </div>
               <div id="fixed-list" class="list-stack mt-8"></div>
             </article>
@@ -398,6 +399,65 @@
           <div id="archives-list" class="goals-stack mt-20"></div>
         </section>
       </main>
+    </div>
+  </div>
+
+  <!-- Modal Editar / Novo Gasto Fixo ou Parcelado -->
+  <div id="fixed-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="card-head">
+        <div>
+          <h2 id="fixed-modal-title">Editar Gasto Fixo</h2>
+          <p class="card-meta">Ajuste o nome, valor do mês ou parcelas</p>
+        </div>
+        <button type="button" id="btn-close-fixed-modal" class="btn-delete">✕</button>
+      </div>
+
+      <form id="fixed-edit-form" class="form-stack mt-16">
+        <input type="hidden" id="fixed-edit-id" />
+        <div class="field">
+          <label for="fixed-edit-name">Nome da Conta / Parcela</label>
+          <input id="fixed-edit-name" type="text" placeholder="Ex.: Luz, Água, Aluguel..." required />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="fixed-edit-amount">Valor (R$)</label>
+            <input id="fixed-edit-amount" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0,00" required />
+          </div>
+          <div class="field">
+            <label for="fixed-edit-kind">Tipo</label>
+            <select id="fixed-edit-kind">
+              <option value="Fixo">Fixo (Todo mês)</option>
+              <option value="Parcelado">Parcelado</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="fixed-edit-parc-wrap" class="field-row hidden">
+          <div class="field">
+            <label for="fixed-edit-curr">Parcela Atual</label>
+            <input id="fixed-edit-curr" type="number" min="1" step="1" value="1" />
+          </div>
+          <div class="field">
+            <label for="fixed-edit-total">Total de Parcelas</label>
+            <input id="fixed-edit-total" type="number" min="1" step="1" value="12" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fixed-edit-status">Status neste mês</label>
+          <select id="fixed-edit-status">
+            <option value="Pendente">Pendente</option>
+            <option value="Pago">Pago</option>
+          </select>
+        </div>
+
+        <div class="btn-row mt-8" style="justify-content: flex-end;">
+          <button type="button" id="btn-cancel-fixed-modal" class="btn-outline">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar Alterações</button>
+        </div>
+      </form>
     </div>
   </div>
 
