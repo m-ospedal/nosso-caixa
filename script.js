@@ -575,26 +575,30 @@ function renderAll() {
   document.getElementById('income-list-maria').innerHTML = renderIncomeRows('Maria Eduarda');
   document.getElementById('income-list-yagho').innerHTML = renderIncomeRows('Yagho');
 
-  // Despesas & Fixos
+  // Despesas & Fixos (com Editar e Excluir em cada item)
   document.getElementById('exp-free').textContent = brl(b.freeBalance);
   document.getElementById('exp-total').textContent = brl(b.totalSpent);
   document.getElementById('exp-card').textContent = brl(b.cardLimitAvailable);
   document.getElementById('exp-card-note').textContent = `Limite: ${brl(state.cardLimitTotal)} · Próx. fatura: ${brl(b.totalDailyCard)}`;
   document.getElementById('fixed-total-label').textContent = `${state.fixedBills.length} itens · Total ${brl(b.totalFixed)}`;
 
-  document.getElementById('fixed-list').innerHTML = state.fixedBills.map((item) => `
-    <div class="list-row">
-      <div>
-        <div class="row-title">${item.name}</div>
-        <div class="row-sub num">${item.kind}${item.kind === 'Parcelado' ? ` · Parcela ${pad2(item.curr)}/${pad2(item.total)}` : ''}</div>
+  document.getElementById('fixed-list').innerHTML = state.fixedBills.length === 0
+    ? '<p class="card-meta">Nenhum gasto fixo cadastrado.</p>'
+    : state.fixedBills.map((item) => `
+      <div class="list-row">
+        <div>
+          <div class="row-title">${item.name}</div>
+          <div class="row-sub num">${item.kind}${item.kind === 'Parcelado' ? ` · Parcela ${pad2(item.curr)}/${pad2(item.total)}` : ''}</div>
+        </div>
+        <div class="btn-row">
+          <strong class="num">${brl(item.amount)}</strong>
+          <button type="button" class="status-btn ${item.status === 'Pago' ? 'pago' : 'pendente'}" onclick="toggleFixedStatus('${item.id}')">${item.status}</button>
+          ${item.kind === 'Parcelado' ? `<button type="button" class="btn-outline" onclick="advanceInstallment('${item.id}')" title="Avançar 1 parcela">+1 Parc.</button>` : ''}
+          <button type="button" class="btn-outline" onclick="openEditFixedModal('${item.id}')" title="Editar conta">✎</button>
+          <button type="button" class="btn-delete" onclick="deleteFixedBill('${item.id}')" title="Excluir conta">✕</button>
+        </div>
       </div>
-      <div class="btn-row">
-        <strong class="num">${brl(item.amount)}</strong>
-        <button type="button" class="status-btn ${item.status === 'Pago' ? 'pago' : 'pendente'}" onclick="toggleFixedStatus('${item.id}')">${item.status}</button>
-        ${item.kind === 'Parcelado' ? `<button type="button" class="btn-outline" onclick="advanceInstallment('${item.id}')">+1 Parc.</button>` : ''}
-      </div>
-    </div>
-  `).join('');
+    `).join('');
 
   document.getElementById('daily-list').innerHTML = state.dailyExpenses.length === 0
     ? '<p class="card-meta">Nenhum gasto avulso lançado.</p>'
@@ -756,7 +760,9 @@ window.deleteIncome = (id) => {
   renderAll();
 };
 
-// Despesas & Fixos
+// =========================================================================
+// GASTOS FIXOS E PARCELADOS (STATUS, +1 PARC, EDITAR, EXCLUIR E NOVO FIXO)
+// =========================================================================
 window.toggleFixedStatus = (id) => {
   pushUndo();
   state.fixedBills = state.fixedBills.map((b) => b.id === id ? { ...b, status: b.status === 'Pago' ? 'Pendente' : 'Pago' } : b);
@@ -777,6 +783,107 @@ window.advanceInstallment = (id) => {
   renderAll();
 };
 
+window.deleteFixedBill = (id) => {
+  const bill = state.fixedBills.find((b) => b.id === id);
+  if (!bill) return;
+  pushUndo();
+  state.fixedBills = state.fixedBills.filter((b) => b.id !== id);
+  saveState();
+  renderAll();
+  showToast(`"${bill.name}" excluído! (Use Desfazer se precisar voltar)`);
+};
+
+const fixedModal = document.getElementById('fixed-modal');
+const fixedEditKind = document.getElementById('fixed-edit-kind');
+const fixedParcWrap = document.getElementById('fixed-edit-parc-wrap');
+
+function toggleFixedModalParcFields() {
+  const isParc = fixedEditKind.value === 'Parcelado';
+  fixedParcWrap.classList.toggle('hidden', !isParc);
+}
+fixedEditKind.addEventListener('change', toggleFixedModalParcFields);
+
+function closeFixedModal() {
+  fixedModal.classList.add('hidden');
+}
+document.getElementById('btn-close-fixed-modal').addEventListener('click', closeFixedModal);
+document.getElementById('btn-cancel-fixed-modal').addEventListener('click', closeFixedModal);
+
+document.getElementById('btn-add-fixed').addEventListener('click', () => {
+  document.getElementById('fixed-modal-title').textContent = 'Novo Gasto Fixo ou Parcela';
+  document.getElementById('fixed-edit-id').value = '';
+  document.getElementById('fixed-edit-name').value = '';
+  document.getElementById('fixed-edit-amount').value = '';
+  fixedEditKind.value = 'Fixo';
+  document.getElementById('fixed-edit-curr').value = '1';
+  document.getElementById('fixed-edit-total').value = '12';
+  document.getElementById('fixed-edit-status').value = 'Pendente';
+  toggleFixedModalParcFields();
+  fixedModal.classList.remove('hidden');
+});
+
+window.openEditFixedModal = (id) => {
+  const item = state.fixedBills.find((b) => b.id === id);
+  if (!item) return;
+  document.getElementById('fixed-modal-title').textContent = 'Editar Gasto Fixo';
+  document.getElementById('fixed-edit-id').value = item.id;
+  document.getElementById('fixed-edit-name').value = item.name;
+  document.getElementById('fixed-edit-amount').value = item.amount;
+  fixedEditKind.value = item.kind || 'Fixo';
+  document.getElementById('fixed-edit-curr').value = item.curr || 1;
+  document.getElementById('fixed-edit-total').value = item.total || 12;
+  document.getElementById('fixed-edit-status').value = item.status || 'Pendente';
+  toggleFixedModalParcFields();
+  fixedModal.classList.remove('hidden');
+};
+
+document.getElementById('fixed-edit-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  pushUndo();
+  const editId = document.getElementById('fixed-edit-id').value;
+  const name = document.getElementById('fixed-edit-name').value.trim();
+  const amount = Number(document.getElementById('fixed-edit-amount').value);
+  const kind = fixedEditKind.value;
+  const curr = Math.max(1, Number(document.getElementById('fixed-edit-curr').value || 1));
+  const total = Math.max(curr, Number(document.getElementById('fixed-edit-total').value || 1));
+  const status = document.getElementById('fixed-edit-status').value;
+
+  if (editId) {
+    state.fixedBills = state.fixedBills.map((b) => {
+      if (b.id !== editId) return b;
+      const updated = { ...b, name, amount, kind, status };
+      if (kind === 'Parcelado') {
+        updated.curr = curr;
+        updated.total = total;
+      } else {
+        delete updated.curr;
+        delete updated.total;
+      }
+      return updated;
+    });
+    showToast(`"${name}" atualizado!`);
+  } else {
+    const newItem = {
+      id: crypto.randomUUID(),
+      name,
+      amount,
+      kind,
+      status,
+    };
+    if (kind === 'Parcelado') {
+      newItem.curr = curr;
+      newItem.total = total;
+    }
+    state.fixedBills.push(newItem);
+    showToast(`"${name}" adicionado aos fixos!`);
+  }
+
+  saveState();
+  renderAll();
+  closeFixedModal();
+});
+
+// Cartão e Gastos do Dia a Dia
 document.getElementById('btn-edit-limit').addEventListener('click', () => {
   const novo = prompt('Novo limite total do cartão (R$):', String(state.cardLimitTotal));
   if (novo !== null && !Number.isNaN(Number(novo)) && Number(novo) >= 0) {
